@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "Play Store Intelligence Analyzer",
+  "short_name": "PS Analyzer",
+  "version": "1.0.0",
+  "description": "Professional Google Chrome Extension for analyzing Google Play Store applications and search results.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://play.google.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background/serviceWorker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://play.google.com/store/*"
+      ],
+      "js": [
+        "src/content/contentScript.js"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/*",
+        "public/icons/*"
+      ],
+      "matches": [
+        "https://play.google.com/*"
+      ]
+    }
+  ],
+  "action": {
+    "default_popup": "src/popup/index.html",
+    "default_title": "PS Analyzer",
+    "default_icon": {
+      "16": "public/icons/icon16.png",
+      "32": "public/icons/icon32.png",
+      "48": "public/icons/icon48.png",
+      "128": "public/icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "public/icons/icon16.png",
+    "32": "public/icons/icon32.png",
+    "48": "public/icons/icon48.png",
+    "128": "public/icons/icon128.png"
+  }
+}
